@@ -6,10 +6,10 @@ public class Supplier {
     private final Long id;
     private String name;
     private String mail;
-    private List<Product> suppliedProducts;
+    private List<Long> suppliedProducts;
 
 
-    public Supplier(Long id, String name, String mail, List<Product> suppliedProducts) {
+    public Supplier(Long id, String name, String mail, List<Long> suppliedProducts) {
         this.id = id;
         this.name = name;
         this.mail = mail;
@@ -37,11 +37,11 @@ public class Supplier {
         this.mail = mail;
     }
 
-    public List<Product> getSuppliedProducts() {
+    public List<Long> getSuppliedProducts() {
         return suppliedProducts;
     }
 
-    public void setSuppliedProducts(List<Product> suppliedProducts) {
+    public void setSuppliedProducts(List<Long> suppliedProducts) {
         this.suppliedProducts = suppliedProducts;
     }
 }

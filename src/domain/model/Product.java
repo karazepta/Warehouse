@@ -4,31 +4,22 @@ import domain.enums.ProductCategory;
 
 public class Product {
     private final Long id;
+    private Long supplierId;
     private String name;
     private Double price;
     private ProductCategory category;
-    private Long supplierId;
 
 
-    public Product(Long id, String name, Double price, ProductCategory category, Long supplierId) {
+    public Product(Long id, Long supplierId, String name, Double price, ProductCategory category) {
         this.id = id;
-        this.name = name;
-        this.price = price;
         this.category = category;
+        this.price = price;
+        this.name = name;
         this.supplierId = supplierId;
     }
-
 
     public Long getId() {
         return id;
-    }
-
-    public Long getSupplierId() {
-        return supplierId;
-    }
-
-    public void setSupplierId(Long supplierId) {
-        this.supplierId = supplierId;
     }
 
     public ProductCategory getCategory() {
@@ -53,5 +44,13 @@ public class Product {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public Long getSupplierId() {
+        return supplierId;
+    }
+
+    public void setSupplierId(Long supplierId) {
+        this.supplierId = supplierId;
     }
 }

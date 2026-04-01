@@ -1,21 +1,19 @@
 package domain.model;
 
-import java.util.List;
+import java.util.HashMap;
 
 public class Warehouse {
     private final Long id;
     private String name;
     private String address;
-    private List<Product> products;
-    private List<Supplier> suppliers;
+    private HashMap<Long, Long> stock;
 
 
-    public Warehouse(Long id, String name, String address, List<Product> products, List<Supplier> suppliers) {
+    public Warehouse(Long id, String name, String address, HashMap<Long, Long> stock) {
         this.id = id;
         this.name = name;
         this.address = address;
-        this.products = products;
-        this.suppliers = suppliers;
+        this.stock = stock;
     }
 
 
@@ -39,19 +37,11 @@ public class Warehouse {
         this.address = address;
     }
 
-    public List<Product> getProducts() {
-        return products;
+    public HashMap<Long, Long> getStock() {
+        return stock;
     }
 
-    public void setProducts(List<Product> products) {
-        this.products = products;
-    }
-
-    public List<Supplier> getSuppliers() {
-        return suppliers;
-    }
-
-    public void setSuppliers(List<Supplier> suppliers) {
-        this.suppliers = suppliers;
+    public void setStock(HashMap<Long, Long> stock) {
+        this.stock = stock;
     }
 }

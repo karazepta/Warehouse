@@ -5,6 +5,6 @@ import domain.model.Product;
 
 import java.util.List;
 
-public interface ProductRepository extends CRUDRepository<Product> {
+public interface ProductRepository extends PartialCRUDRepository<Product> {
     List<Product> getByCategory(ProductCategory category);
 }
