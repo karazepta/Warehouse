@@ -1,4 +1,4 @@
-package data;
+package memory;
 
 import domain.enums.ProductCategory;
 import domain.model.Product;

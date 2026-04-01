@@ -1,4 +1,4 @@
-package data;
+package memory;
 
 import domain.model.Warehouse;
 import domain.repository.WarehouseRepository;
