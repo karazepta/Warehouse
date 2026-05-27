@@ -1,0 +1,18 @@
+package jdbc;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class ConnectionFactory {
+    private final DatabaseConfig config;
+
+
+    public ConnectionFactory(DatabaseConfig config) {
+        this.config = config;
+    }
+
+    public Connection openConnection() throws SQLException {
+        return DriverManager.getConnection(config.getUrl(), config.getUser(), config.getPassword());
+    }
+}

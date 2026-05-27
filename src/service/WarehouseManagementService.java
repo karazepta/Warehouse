@@ -43,6 +43,7 @@ public class WarehouseManagementService {
         requireSupplier(product.getSupplierId());
 
         warehouse.addProductQuantity(productId, quantity);
+        warehouseRepository.update(warehouse);
     }
 
     public void sellProduct(Long warehouseId, Long productId, Long customerId, long quantity) {
@@ -53,6 +54,7 @@ public class WarehouseManagementService {
         requireCustomer(customerId);
 
         warehouse.removeProductQuantity(productId, quantity);
+        warehouseRepository.update(warehouse);
     }
 
     public List<ProductStockInfo> getAvailableProducts() {

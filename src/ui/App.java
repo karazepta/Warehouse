@@ -1,17 +1,15 @@
 package ui;
 
-import domain.model.Customer;
-import domain.model.Product;
-import domain.model.Supplier;
-import domain.model.Warehouse;
 import domain.repository.CustomerRepository;
 import domain.repository.ProductRepository;
 import domain.repository.SupplierRepository;
 import domain.repository.WarehouseRepository;
-import memory.InMemoryCustomerRepository;
-import memory.InMemoryProductRepository;
-import memory.InMemorySupplierRepository;
-import memory.InMemoryWarehouseRepository;
+import jdbc.ConnectionFactory;
+import jdbc.DatabaseConfig;
+import jdbc.JdbcCustomerRepository;
+import jdbc.JdbcProductRepository;
+import jdbc.JdbcSupplierRepository;
+import jdbc.JdbcWarehouseRepository;
 import service.WarehouseManagementService;
 import ui.commands.AddProductToWarehouseCommand;
 import ui.commands.Command;
@@ -32,13 +30,12 @@ public class App {
     private final List<Command> commands;
 
 
-    public App(StartConfig config) {
-        ProductRepository productRepository = new InMemoryProductRepository();
-        WarehouseRepository warehouseRepository = new InMemoryWarehouseRepository();
-        CustomerRepository customerRepository = new InMemoryCustomerRepository();
-        SupplierRepository supplierRepository = new InMemorySupplierRepository();
-
-        fillRepositories(config, productRepository, warehouseRepository, customerRepository, supplierRepository);
+    public App() {
+        ConnectionFactory connectionFactory = new ConnectionFactory(DatabaseConfig.fromSystem());
+        ProductRepository productRepository = new JdbcProductRepository(connectionFactory);
+        WarehouseRepository warehouseRepository = new JdbcWarehouseRepository(connectionFactory);
+        CustomerRepository customerRepository = new JdbcCustomerRepository(connectionFactory);
+        SupplierRepository supplierRepository = new JdbcSupplierRepository(connectionFactory);
 
         WarehouseManagementService service = new WarehouseManagementService(
                 productRepository,
@@ -76,27 +73,6 @@ public class App {
         }
 
         System.out.println("Application stopped");
-    }
-
-    private void fillRepositories(
-            StartConfig config,
-            ProductRepository productRepository,
-            WarehouseRepository warehouseRepository,
-            CustomerRepository customerRepository,
-            SupplierRepository supplierRepository
-    ) {
-        for (Product product : config.getStartProducts()) {
-            productRepository.add(product);
-        }
-        for (Warehouse warehouse : config.getStartWarehouses()) {
-            warehouseRepository.add(warehouse);
-        }
-        for (Customer customer : config.getStartCustomers()) {
-            customerRepository.add(customer);
-        }
-        for (Supplier supplier : config.getStartSuppliers()) {
-            supplierRepository.add(supplier);
-        }
     }
 
     private List<Command> createCommands(WarehouseManagementService service) {
