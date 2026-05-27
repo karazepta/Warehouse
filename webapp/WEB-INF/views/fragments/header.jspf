@@ -1,0 +1,58 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Warehouse</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 24px;
+        }
+        nav a {
+            margin-right: 12px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 16px;
+        }
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 8px;
+            text-align: left;
+        }
+        .message-success {
+            color: #146c2e;
+            margin: 12px 0;
+        }
+        .message-error {
+            color: #b3261e;
+            margin: 12px 0;
+        }
+        form {
+            margin-top: 16px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+        }
+        select, input, button {
+            margin-top: 4px;
+            padding: 6px;
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="${pageContext.request.contextPath}/">Home</a>
+    <a href="${pageContext.request.contextPath}/products/available">Available Products</a>
+    <a href="${pageContext.request.contextPath}/warehouses">Warehouses</a>
+    <a href="${pageContext.request.contextPath}/warehouse-stock">Warehouse Stock</a>
+    <a href="${pageContext.request.contextPath}/products/grouped">Grouped Products</a>
+    <a href="${pageContext.request.contextPath}/suppliers">Suppliers</a>
+    <a href="${pageContext.request.contextPath}/customers">Customers</a>
+    <a href="${pageContext.request.contextPath}/add-product">Add Product</a>
+    <a href="${pageContext.request.contextPath}/sell-product">Sell Product</a>
+</nav>
+<hr>
