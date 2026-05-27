@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+         http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
+         version="3.1">
+
+    <display-name>Warehouse</display-name>
+
+    <listener>
+        <listener-class>web.WarehouseApplicationListener</listener-class>
+    </listener>
+
+    <servlet>
+        <servlet-name>homeServlet</servlet-name>
+        <servlet-class>web.HomeServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>homeServlet</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>availableProductsServlet</servlet-name>
+        <servlet-class>web.AvailableProductsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>availableProductsServlet</servlet-name>
+        <url-pattern>/products/available</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>warehousesServlet</servlet-name>
+        <servlet-class>web.WarehousesServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>warehousesServlet</servlet-name>
+        <url-pattern>/warehouses</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>warehouseStockServlet</servlet-name>
+        <servlet-class>web.WarehouseStockServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>warehouseStockServlet</servlet-name>
+        <url-pattern>/warehouse-stock</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>groupedProductsServlet</servlet-name>
+        <servlet-class>web.GroupedProductsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>groupedProductsServlet</servlet-name>
+        <url-pattern>/products/grouped</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>suppliersServlet</servlet-name>
+        <servlet-class>web.SuppliersServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>suppliersServlet</servlet-name>
+        <url-pattern>/suppliers</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>customersServlet</servlet-name>
+        <servlet-class>web.CustomersServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>customersServlet</servlet-name>
+        <url-pattern>/customers</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>addProductServlet</servlet-name>
+        <servlet-class>web.AddProductServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>addProductServlet</servlet-name>
+        <url-pattern>/add-product</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>sellProductServlet</servlet-name>
+        <servlet-class>web.SellProductServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>sellProductServlet</servlet-name>
+        <url-pattern>/sell-product</url-pattern>
+    </servlet-mapping>
+
+</web-app>
