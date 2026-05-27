@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class InMemoryCustomerRepository implements CustomerRepository {
-    Map<Long, Customer> customers = new HashMap<>();
+    private final Map<Long, Customer> customers = new HashMap<>();
 
 
     @Override

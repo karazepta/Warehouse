@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class InMemorySupplierRepository implements SupplierRepository {
-    Map<Long, Supplier> suppliers = new HashMap<>();
+    private final Map<Long, Supplier> suppliers = new HashMap<>();
 
     @Override
     public void add(Supplier item) {

@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.function.Predicate;
 
 public class InMemoryProductRepository implements ProductRepository {
-    Map<Long, Product> products = new HashMap<>();
+    private final Map<Long, Product> products = new HashMap<>();
 
 
     private ArrayList<Product> filter(ArrayList<Product> products, Predicate<Product> predicate) {
